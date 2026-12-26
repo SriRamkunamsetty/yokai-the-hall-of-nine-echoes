@@ -1,0 +1,25 @@
+Copyright (c) 2026 MOHAN SRIRAM KUNAMSETTY (mohansriramkunamsetty@gmail.com)
+All Rights Reserved.
+
+PROJECT: YŌKAI — The Hall of Nine Echoes (Kurokiri Estate, 1684)
+SOFTWARE: Blender 5.3.1 (Cycles GPU OptiX & EEVEE Next)
+
+OWNERSHIP & RESTRICTIONS
+This project — including the Blender master file (YOKAI_Haunted_Japanese_Estate.blend),
+all custom 3D meshes, procedural shaders, painted textures, rendered images, animated GIFs,
+HTML cinema gallery (story_gallery.html), and documentation — belongs solely to
+MOHAN SRIRAM KUNAMSETTY.
+
+No part of this work may be copied, redistributed, modified for redistribution,
+resold, or used in commercial productions without explicit prior written permission
+from MOHAN SRIRAM KUNAMSETTY (mohansriramkunamsetty@gmail.com).
+
+Viewing, opening, and rendering locally for judging, academic, or portfolio review
+purposes is expressly permitted.
+
+-------------------------------------------------------------------------------
+Note regarding MIT License:
+If the author later chooses to publish this repository publicly as open source
+under the MIT License, replace the block above with the standard MIT grant text
+(which permits free copying, modification, and redistribution with attribution).
+Until then, All Rights Reserved applies exclusively.
