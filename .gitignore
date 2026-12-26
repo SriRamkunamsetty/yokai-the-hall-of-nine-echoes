@@ -1,0 +1,16 @@
+# Exclude non-YOKAI project files (preserved locally, not pushed)
+KOKORO_*
+README_KOKORO.md
+architecture.md
+renders/CAM_*.png
+video/KOKORO_Showcase.mp4
+textures/art_*.png
+textures/kokoro_*.png
+
+# Exclude Blender backups & oversized submission archive (>100 MB; upload to GitHub Releases)
+*.blend1
+*.blend2
+*.zip
+*.tmp*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黒霧座 · Kurokiri Village Midnight Cinema — YŌKAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  :root{
+    --bg:#090506;--panel:#140a0c;--panel2:#1b0e11;--line:#3d181e;--crimson:#b8222a;
+    --ember:#ff5d47;--gold:#dfb26b;--cream:#f3e7d8;--muted:#b29a91;--moss:#4f8c6c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--cream);font-family:'Georgia','Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+  /* Subtle cinema film grain & lantern bokeh vignette */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;
+    background-image:radial-gradient(rgba(255,220,190,.8) 1px,transparent 0);
+    background-size:3px 3px;mix-blend-mode:overlay;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(60% 42% at 50% 0%,rgba(184,34,42,.22),transparent 65%),
+      radial-gradient(45% 40% at 8% 14%,rgba(223,178,107,.10),transparent 60%),
+      radial-gradient(45% 40% at 92% 18%,rgba(79,140,108,.12),transparent 60%),
+      radial-gradient(circle at 50% 50%,transparent 48%,rgba(0,0,0,.78) 100%);
+  }
+  .wrap{position:relative;z-index:2;max-width:1420px;margin:0 auto;padding:0 24px 64px}
+  /* Village Cinema Marquee Header */
+  header{
+    position:relative;margin:22px 0 24px;padding:28px 34px 24px;
+    background:linear-gradient(180deg,rgba(42,10,14,.94),rgba(18,8,10,.96));
+    border:1px solid #6b242a;border-radius:18px;
+    box-shadow:0 24px 64px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,214,158,.22);
+    overflow:hidden;
+  }
+  .marquee-bulbs{
+    position:absolute;top:0;left:0;right:0;height:6px;
+    background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,204,128,.85) 18px 24px,transparent 24px 42px);
+    filter:blur(.4px);opacity:.75;animation:flicker 3.6s ease-in-out infinite;
+  }
+  @keyframes flicker{0%,100%{opacity:.78}48%{opacity:.52}52%{opacity:.92}78%{opacity:.64}}
+  .brand-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px}
+  .kicker{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .lantern-dot{width:9px;height:13px;border-radius:5px;background:radial-gradient(circle at 50% 40%,#ffd5aa,#ff4633 70%);box-shadow:0 0 14px #ff4633;display:inline-block}
+  h1{margin:0;font-size:clamp(28px,4.4vw,46px);font-weight:700;letter-spacing:1.4px;color:#fff4e6;text-shadow:0 4px 24px rgba(255,70,50,.35)}
+  h1 span{color:var(--ember)}
+  .subtitle{margin:8px 0 0;color:var(--muted);font-size:15px;font-style:italic;max-width:680px}
+  .ticket{
+    font-family:system-ui,sans-serif;background:linear-gradient(135deg,#2d1216,#19090b);
+    border:1px dashed var(--gold);border-radius:10px;padding:10px 16px;text-align:right;min-width:205px;
+    box-shadow:inset 0 0 22px rgba(223,178,107,.08);
+  }
+  .ticket .t-top{font-size:10px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}
+  .ticket .t-big{font-size:17px;font-weight:700;color:#fff2df;margin:2px 0}
+  .ticket .t-sub{font-size:11px;color:var(--muted)}
+
+  /* Featured Now Showing Cinema Screen */
+  .stage{
+    position:relative;display:grid;grid-template-columns:1.65fr 1fr;gap:0;
+    background:#0d0607;border:1px solid #5c1e24;border-radius:18px;overflow:hidden;
+    box-shadow:0 28px 80px rgba(0,0,0,.82);margin-bottom:26px;
+  }
+  @media(max-width:920px){.stage{grid-template-columns:1fr}}
+  .screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
+  .screen img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+  .screen:hover img{transform:scale(1.035)}
+  .curtain-edge{position:absolute;top:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(90deg,rgba(48,6,10,.88),transparent)}
+  .curtain-edge.r{right:0;transform:scaleX(-1)}
+  .badge-now{
+    position:absolute;top:16px;left:16px;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:2px;
+    background:rgba(184,34,42,.92);color:#fff;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,214,170,.35);
+    box-shadow:0 6px 20px rgba(0,0,0,.6);
+  }
+  .stage-info{padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#1a0b0e,#100709)}
+  .stage-act{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold)}
+  .stage-info h2{margin:8px 0 10px;font-size:26px;line-height:1.22;color:#fff5e8}
+  .stage-info p{margin:0;color:#cab6ae;font-size:14px;line-height:1.65;font-family:system-ui,sans-serif}
+  .stage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{
+    font-family:system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.6px;
+    padding:10px 18px;border-radius:8px;border:1px solid #6b242a;background:#250e12;color:var(--cream);
+    cursor:pointer;transition:.18s;
+  }
+  .btn:hover{border-color:var(--ember);background:#3a1419;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,#c92831,#8f1820);border-color:#ff7e66;color:#fff;box-shadow:0 6px 24px rgba(184,34,42,.42)}
+  .btn.primary:hover{filter:brightness(1.12)}
+
+  /* Floating Control Ribbon */
+  .controls{
+    position:sticky;top:10px;z-index:50;margin:0 0 22px;padding:12px 16px;
+    background:rgba(19,9,11,.88);backdrop-filter:blur(14px);
+    border:1px solid #491a20;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.62);
+  }
+  .ctrl-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .search{
+    flex:1;min-width:210px;max-width:340px;font-family:system-ui,sans-serif;font-size:13px;
+    background:#0e0608;color:var(--cream);border:1px solid #4d1d23;border-radius:8px;padding:8px 12px;outline:none;
+  }
+  .search:focus{border-color:var(--gold)}
+  .count-pill{font-family:system-ui,sans-serif;font-size:12px;color:var(--gold);letter-spacing:.6px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill{
+    font-family:system-ui,sans-serif;font-size:11px;padding:6px 11px;border-radius:999px;
+    border:1px solid #42191f;background:#160a0d;color:#d6c1b9;cursor:pointer;transition:.16s;
+  }
+  .pill:hover{border-color:var(--gold);color:#fff}
+  .pill.active{background:linear-gradient(135deg,#a92028,#6f1319);border-color:var(--gold);color:#fff}
+
+  /* 35mm Poster Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  .grid.compact{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+  .card{
+    margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;position:relative;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.72),0 0 24px rgba(184,34,42,.26)}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050203}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .card:hover .thumb img{transform:scale(1.06)}
+  .frame-tag{
+    position:absolute;top:8px;left:8px;font-family:ui-monospace,Consolas,monospace;font-size:10px;
+    background:rgba(10,4,5,.78);color:var(--gold);border:1px solid rgba(223,178,107,.35);
+    padding:3px 7px;border-radius:5px;letter-spacing:.8px;
+  }
+  .meta{padding:11px 14px 13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid rgba(255,210,160,.06)}
+  .meta .title{font-size:14px;color:#f5eadc;line-height:1.3}
+  .meta .act{font-family:system-ui,sans-serif;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+
+  /* Theater Lightbox with Filmstrip Scrubber & Autoplay */
+  #lb{position:fixed;inset:0;z-index:300;background:rgba(6,2,3,.97);display:none;flex-direction:column;justify-content:space-between;padding:18px 24px}
+  #lb.open{display:flex}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;font-family:system-ui,sans-serif}
+  .lb-title{font-size:17px;color:#fff4e6}.lb-title span{color:var(--gold);font-family:ui-monospace,monospace;font-size:13px;margin-right:10px}
+  .lb-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin:12px 0}
+  .lb-stage img{max-width:92vw;max-height:70vh;border-radius:10px;border:1px solid #6b242a;box-shadow:0 24px 80px rgba(0,0,0,.9)}
+  .nav-btn{
+    position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+    background:rgba(28,10,13,.85);border:1px solid var(--gold);color:#fff;font-size:22px;cursor:pointer;
+    transition:.15s;
+  }
+  .nav-btn:hover{background:var(--crimson)}
+  .nav-btn.prev{left:12px}.nav-btn.next{right:12px}
+  .strip{display:flex;gap:6px;overflow-x:auto;padding:8px 4px;scrollbar-width:thin}
+  .strip img{height:50px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;opacity:.45;cursor:pointer;border:2px solid transparent;flex:0 0 auto;transition:.15s}
+  .strip img:hover,.strip img.sel{opacity:1;border-color:var(--gold)}
+
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid #38151a;text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marquee-bulbs"></div>
+    <div class="brand-row">
+      <div>
+        <div class="kicker"><span class="lantern-dot"></span> 黒霧座 · KUROKIRI VILLAGE MIDNIGHT CINEMA</div>
+        <h1>YŌKAI — <span>A Night Under the Blood Moon</span></h1>
+        <p class="subtitle">Step inside the lantern-lit screening hall of Kurokiri Village. Twelve chapters, one hundred and eight widescreen frames of ancient cedar, crimson mist, and forgotten ghosts.</p>
+      </div>
+      <div class="ticket">
+        <div class="t-top">Midnight Screening</div>
+        <div class="t-big">108 FILM FRAMES</div>
+        <div class="t-sub">12 Reels · Cycles &amp; EEVEE · 16:9</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="screen" onclick="openLb(0)">
+      <div class="badge-now">● NOW SHOWING · FEATURE REEL</div>
+      <img id="heroImg" src="YOKAI_Blood_Corridor.png" alt="Yokai Blood Corridor">
+      <div class="curtain-edge"></div><div class="curtain-edge r"></div>
+    </div>
+    <div class="stage-info">
+      <div>
+        <div class="stage-act">Featured Presentation · Act III</div>
+        <h2>The Blood-Soaked Approach</h2>
+        <p>Beyond the towering Rōmon gate stretches a rain-slick avenue lined with glowing jack-o'-lanterns, glistening crimson pools, creeping forest algae, and ancient skulls beneath an unforgiving blood-red moon.</p>
+      </div>
+      <div class="stage-actions">
+        <button class="btn primary" onclick="startReel()">▶ Start Auto-Play Reel</button>
+        <button class="btn" onclick="openLb(0)">Open Frame #001</button>
+        <button class="btn" onclick="swapHero('YOKAI_Hero_Gate_View.png')">Gate View</button>
+        <button class="btn" onclick="swapHero('YOKAI_Bridge_And_Pond.png')">Pond &amp; Bridge</button>
+        <button class="btn" onclick="swapHero('YOKAI_Graveyard_Kurokiri.png')">Cemetery</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="ctrl-top">
+      <input class="search" id="q" placeholder="Search shots (e.g. skull, bridge, cemetery, book)..." oninput="renderGrid()">
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="count-pill" id="cnt">108 FRAMES</span>
+        <button class="btn" style="padding:6px 12px" onclick="document.getElementById('grid').classList.toggle('compact')">Toggle Size</button>
+      </div>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>黒霧座 · Kurokiri Village Cinema Archive · Project YŌKAI — Rendered in Blender 5.3.1 · Use ← / → arrows, Space to play reel, Esc to close</footer>
+</div>
+
+<div id="lb">
+  <div class="lb-top">
+    <div class="lb-title"><span id="lbNum">#001</span><b id="lbName">Title</b></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="playBtn" onclick="togglePlay()">▶ Play Reel</button>
+      <button class="btn" onclick="closeLb()">✕ Close (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="nav-btn prev" onclick="step(-1)">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="nav-btn next" onclick="step(1)">›</button>
+  </div>
+  <div class="strip" id="strip"></div>
+</div>
+
+<script>
+const SHOTS = [{"id": 1, "chapter": "01_Forest_Approach", "title": "Deep Forest Entry Wide", "file": "001_01_Forest_Approach_deep_forest_entry_wide.jpg"}, {"id": 2, "chapter": "01_Forest_Approach", "title": "Low Foggy Forest Tunnel", "file": "002_01_Forest_Approach_low_foggy_forest_tunnel.jpg"}, {"id": 3, "chapter": "01_Forest_Approach", "title": "Right Flank Maple Canopy", "file": "003_01_Forest_Approach_right_flank_maple_canopy.jpg"}, {"id": 4, "chapter": "01_Forest_Approach", "title": "Left Flank Red Forest Mist", "file": "004_01_Forest_Approach_left_flank_red_forest_mist.jpg"}, {"id": 5, "chapter": "01_Forest_Approach", "title": "Sweeping High Forest Reveal", "file": "005_01_Forest_Approach_sweeping_high_forest_reveal.jpg"}, {"id": 6, "chapter": "01_Forest_Approach", "title": "West Woods Peeking at Estate", "file": "006_01_Forest_Approach_west_woods_peeking_at_estate.jpg"}, {"id": 7, "chapter": "01_Forest_Approach", "title": "East Woods Peeking at Gate", "file": "007_01_Forest_Approach_east_woods_peeking_at_gate.jpg"}, {"id": 8, "chapter": "01_Forest_Approach", "title": "Crimson Leaves Framing Avenue", "file": "008_01_Forest_Approach_crimson_leaves_framing_avenue.jpg"}, {"id": 9, "chapter": "01_Forest_Approach", "title": "Moonlight Above Ancient Trees", "file": "009_01_Forest_Approach_moonlight_above_ancient_trees.jpg"}, {"id": 10, "chapter": "02_Romon_Gate", "title": "Hero Romon Gate Establishing", "file": "010_02_Romon_Gate_hero_romon_gate_establishing.jpg"}, {"id": 11, "chapter": "02_Romon_Gate", "title": "Low Dramatic Gate Silhouette", "file": "011_02_Romon_Gate_low_dramatic_gate_silhouette.jpg"}, {"id": 12, "chapter": "02_Romon_Gate", "title": "Left Completed Crimson Window", "file": "012_02_Romon_Gate_left_completed_crimson_window.jpg"}, {"id": 13, "chapter": "02_Romon_Gate", "title": "Right Completed Crimson Window", "file": "013_02_Romon_Gate_right_completed_crimson_window.jpg"}, {"id": 14, "chapter": "02_Romon_Gate", "title": "Upper Gallery Balcony & Lanterns", "file": "014_02_Romon_Gate_upper_gallery_balcony_and_lanterns.jpg"}, {"id": 15, "chapter": "02_Romon_Gate", "title": "Sweeping Eave & Ridge Crows", "file": "015_02_Romon_Gate_sweeping_eave_and_ridge_crows.jpg"}, {"id": 16, "chapter": "02_Romon_Gate", "title": "Archway Threshold Peering Inside", "file": "016_02_Romon_Gate_archway_threshold_peering_inside.jpg"}, {"id": 17, "chapter": "02_Romon_Gate", "title": "Gate Rear View From Courtyard", "file": "017_02_Romon_Gate_gate_rear_view_from_courtyard.jpg"}, {"id": 18, "chapter": "02_Romon_Gate", "title": "Romon Gate Outer Pumpkins", "file": "018_02_Romon_Gate_romon_gate_outer_pumpkins.jpg"}, {"id": 19, "chapter": "03_Grand_Avenue", "title": "Wet Flagstones Mirroring Gate", "file": "019_03_Grand_Avenue_wet_flagstones_mirroring_gate.jpg"}, {"id": 20, "chapter": "03_Grand_Avenue", "title": "Pumpkin Row Left Perspective", "file": "020_03_Grand_Avenue_pumpkin_row_left_perspective.jpg"}, {"id": 21, "chapter": "03_Grand_Avenue", "title": "Pumpkin Row Right Perspective", "file": "021_03_Grand_Avenue_pumpkin_row_right_perspective.jpg"}, {"id": 22, "chapter": "03_Grand_Avenue", "title": "Red Street Lamp Low Glow", "file": "022_03_Grand_Avenue_red_street_lamp_low_glow.jpg"}, {"id": 23, "chapter": "03_Grand_Avenue", "title": "Courtyard Avenue Looking Up", "file": "023_03_Grand_Avenue_courtyard_avenue_looking_up.jpg"}, {"id": 24, "chapter": "03_Grand_Avenue", "title": "Gothic Lanterns & Fallen Leaves", "file": "024_03_Grand_Avenue_gothic_lanterns_and_fallen_leaves.jpg"}, {"id": 25, "chapter": "03_Grand_Avenue", "title": "Stairway Foot Flanking Skulls", "file": "025_03_Grand_Avenue_stairway_foot_flanking_skulls.jpg"}, {"id": 26, "chapter": "03_Grand_Avenue", "title": "Warm Glow Against Dark Rain Stone", "file": "026_03_Grand_Avenue_warm_glow_against_dark_rain_stone.jpg"}, {"id": 27, "chapter": "03_Grand_Avenue", "title": "Smog Curling Across Avenue", "file": "027_03_Grand_Avenue_smog_curling_across_avenue.jpg"}, {"id": 28, "chapter": "04_Torii_Kitsune", "title": "Torii Hero Low Angle", "file": "028_04_Torii_Kitsune_torii_hero_low_angle.jpg"}, {"id": 29, "chapter": "04_Torii_Kitsune", "title": "Torii Plaque Close-Up", "file": "029_04_Torii_Kitsune_torii_plaque_close-up.jpg"}, {"id": 30, "chapter": "04_Torii_Kitsune", "title": "Shimenawa Rope & Shide Paper", "file": "030_04_Torii_Kitsune_shimenawa_rope_and_shide_paper.jpg"}, {"id": 31, "chapter": "04_Torii_Kitsune", "title": "Kitsune Fox Statue Portrait", "file": "031_04_Torii_Kitsune_kitsune_fox_statue_portrait.jpg"}, {"id": 32, "chapter": "04_Torii_Kitsune", "title": "Kitsune & Blood Moon Framing", "file": "032_04_Torii_Kitsune_kitsune_and_blood_moon_framing.jpg"}, {"id": 33, "chapter": "04_Torii_Kitsune", "title": "Delicate Silk Web Under Torii", "file": "033_04_Torii_Kitsune_delicate_silk_web_under_torii.jpg"}, {"id": 34, "chapter": "04_Torii_Kitsune", "title": "Torii Crimson Pillars & Mansion", "file": "034_04_Torii_Kitsune_torii_crimson_pillars_and_mansion.jpg"}, {"id": 35, "chapter": "04_Torii_Kitsune", "title": "Red Lanterns Hanging on Torii", "file": "035_04_Torii_Kitsune_red_lanterns_hanging_on_torii.jpg"}, {"id": 36, "chapter": "04_Torii_Kitsune", "title": "Behind Torii Looking Back", "file": "036_04_Torii_Kitsune_behind_torii_looking_back.jpg"}, {"id": 37, "chapter": "05_Mossy_Well", "title": "Well Front Hero View", "file": "037_05_Mossy_Well_well_front_hero_view.jpg"}, {"id": 38, "chapter": "05_Mossy_Well", "title": "Looking Straight Into Open Hole", "file": "038_05_Mossy_Well_looking_straight_into_open_hole.jpg"}, {"id": 39, "chapter": "05_Mossy_Well", "title": "Bucket Hanging Over Dark Water", "file": "039_05_Mossy_Well_bucket_hanging_over_dark_water.jpg"}, {"id": 40, "chapter": "05_Mossy_Well", "title": "Lush Green Moss Rim Macro", "file": "040_05_Mossy_Well_lush_green_moss_rim_macro.jpg"}, {"id": 41, "chapter": "05_Mossy_Well", "title": "Clear Pumpkin Beside Well Base", "file": "041_05_Mossy_Well_clear_pumpkin_beside_well_base.jpg"}, {"id": 42, "chapter": "05_Mossy_Well", "title": "Peeking Realistic Skull at Well", "file": "042_05_Mossy_Well_peeking_realistic_skull_at_well.jpg"}, {"id": 43, "chapter": "05_Mossy_Well", "title": "Fine Silk Spider Web on Well Eave", "file": "043_05_Mossy_Well_fine_silk_spider_web_on_well_eave.jpg"}, {"id": 44, "chapter": "05_Mossy_Well", "title": "Well Framed Against Drum Bridge", "file": "044_05_Mossy_Well_well_framed_against_drum_bridge.jpg"}, {"id": 45, "chapter": "05_Mossy_Well", "title": "Well High Overhead Inspection", "file": "045_05_Mossy_Well_well_high_overhead_inspection.jpg"}, {"id": 46, "chapter": "06_Pond_Bridge", "title": "Taikobashi Bridge Low Reflection", "file": "046_06_Pond_Bridge_taikobashi_bridge_low_reflection.jpg"}, {"id": 47, "chapter": "06_Pond_Bridge", "title": "Arched Bridge Side Profile", "file": "047_06_Pond_Bridge_arched_bridge_side_profile.jpg"}, {"id": 48, "chapter": "06_Pond_Bridge", "title": "Crossing the Haunted Red Bridge", "file": "048_06_Pond_Bridge_crossing_the_haunted_red_bridge.jpg"}, {"id": 49, "chapter": "06_Pond_Bridge", "title": "Pond Mirroring Glowing Mansion", "file": "049_06_Pond_Bridge_pond_mirroring_glowing_mansion.jpg"}, {"id": 50, "chapter": "06_Pond_Bridge", "title": "East Bank Peering Over Pond", "file": "050_06_Pond_Bridge_east_bank_peering_over_pond.jpg"}, {"id": 51, "chapter": "06_Pond_Bridge", "title": "Ghostly Blue Mist on Water", "file": "051_06_Pond_Bridge_ghostly_blue_mist_on_water.jpg"}, {"id": 52, "chapter": "06_Pond_Bridge", "title": "Pagoda Rising Behind the Roofs", "file": "052_06_Pond_Bridge_pagoda_rising_behind_the_roofs.jpg"}, {"id": 53, "chapter": "06_Pond_Bridge", "title": "Bridge Framing Blood-Red Moon", "file": "053_06_Pond_Bridge_bridge_framing_blood-red_moon.jpg"}, {"id": 54, "chapter": "06_Pond_Bridge", "title": "Pond Edge Skulls & Lanterns", "file": "054_06_Pond_Bridge_pond_edge_skulls_and_lanterns.jpg"}, {"id": 55, "chapter": "07_Mansion_And_Moon", "title": "Courtyard Hero With Blood Moon", "file": "055_07_Mansion_And_Moon_courtyard_hero_with_blood_moon.jpg"}, {"id": 56, "chapter": "07_Mansion_And_Moon", "title": "Grand Entrance Stairs & Noren", "file": "056_07_Mansion_And_Moon_grand_entrance_stairs_and_noren.jpg"}, {"id": 57, "chapter": "07_Mansion_And_Moon", "title": "Left Oni Mask Close-Up", "file": "057_07_Mansion_And_Moon_left_oni_mask_close-up.jpg"}, {"id": 58, "chapter": "07_Mansion_And_Moon", "title": "Right Oni Mask Close-Up", "file": "058_07_Mansion_And_Moon_right_oni_mask_close-up.jpg"}, {"id": 59, "chapter": "07_Mansion_And_Moon", "title": "Upper Window Shadow Silhouette", "file": "059_07_Mansion_And_Moon_upper_window_shadow_silhouette.jpg"}, {"id": 60, "chapter": "07_Mansion_And_Moon", "title": "West Wing & Sweeping Eaves", "file": "060_07_Mansion_And_Moon_west_wing_and_sweeping_eaves.jpg"}, {"id": 61, "chapter": "07_Mansion_And_Moon", "title": "East Wing & Yokai Banner", "file": "061_07_Mansion_And_Moon_east_wing_and_yokai_banner.jpg"}, {"id": 62, "chapter": "07_Mansion_And_Moon", "title": "Mansion Rear Twilight Facade", "file": "062_07_Mansion_And_Moon_mansion_rear_twilight_facade.jpg"}, {"id": 63, "chapter": "07_Mansion_And_Moon", "title": "Blood-Red Moon Dramatic Hero", "file": "063_07_Mansion_And_Moon_blood-red_moon_dramatic_hero.jpg"}, {"id": 64, "chapter": "08_Kurokiri_Cemetery", "title": "Turn Back Blood Sign Arch", "file": "064_08_Kurokiri_Cemetery_turn_back_blood_sign_arch.jpg"}, {"id": 65, "chapter": "08_Kurokiri_Cemetery", "title": "Blood Warning Board Close-Up", "file": "065_08_Kurokiri_Cemetery_blood_warning_board_close-up.jpg"}, {"id": 66, "chapter": "08_Kurokiri_Cemetery", "title": "Haruka Takahashi Headstone", "file": "066_08_Kurokiri_Cemetery_haruka_takahashi_headstone.jpg"}, {"id": 67, "chapter": "08_Kurokiri_Cemetery", "title": "Kenjiro Sato Engraved Stone", "file": "067_08_Kurokiri_Cemetery_kenjiro_sato_engraved_stone.jpg"}, {"id": 68, "chapter": "08_Kurokiri_Cemetery", "title": "Renjiro Kobayashi Mossy Grave", "file": "068_08_Kurokiri_Cemetery_renjiro_kobayashi_mossy_grave.jpg"}, {"id": 69, "chapter": "08_Kurokiri_Cemetery", "title": "Yuki Nakamura in Green Smog", "file": "069_08_Kurokiri_Cemetery_yuki_nakamura_in_green_smog.jpg"}, {"id": 70, "chapter": "08_Kurokiri_Cemetery", "title": "Realistic Skull Beside Candle", "file": "070_08_Kurokiri_Cemetery_realistic_skull_beside_candle.jpg"}, {"id": 71, "chapter": "08_Kurokiri_Cemetery", "title": "Gothic Red Lamps & Forest Trail", "file": "071_08_Kurokiri_Cemetery_gothic_red_lamps_and_forest_trail.jpg"}, {"id": 72, "chapter": "08_Kurokiri_Cemetery", "title": "Cemetery Wide Aerial Mist", "file": "072_08_Kurokiri_Cemetery_cemetery_wide_aerial_mist.jpg"}, {"id": 73, "chapter": "09_Cursed_Shrine", "title": "Do Not Enter Warning Arch", "file": "073_09_Cursed_Shrine_do_not_enter_warning_arch.jpg"}, {"id": 74, "chapter": "09_Cursed_Shrine", "title": "Shrine Blood Sign Close-Up", "file": "074_09_Cursed_Shrine_shrine_blood_sign_close-up.jpg"}, {"id": 75, "chapter": "09_Cursed_Shrine", "title": "Stepping Stone Trail Approach", "file": "075_09_Cursed_Shrine_stepping_stone_trail_approach.jpg"}, {"id": 76, "chapter": "09_Cursed_Shrine", "title": "Guardian Fox Pedestals Base", "file": "076_09_Cursed_Shrine_guardian_fox_pedestals_base.jpg"}, {"id": 77, "chapter": "09_Cursed_Shrine", "title": "Climbing Mossy Stone Steps", "file": "077_09_Cursed_Shrine_climbing_mossy_stone_steps.jpg"}, {"id": 78, "chapter": "09_Cursed_Shrine", "title": "Toro Lanterns & Fallen Leaves", "file": "078_09_Cursed_Shrine_toro_lanterns_and_fallen_leaves.jpg"}, {"id": 79, "chapter": "09_Cursed_Shrine", "title": "Hokora Mountain Shrine Close-Up", "file": "079_09_Cursed_Shrine_hokora_mountain_shrine_close-up.jpg"}, {"id": 80, "chapter": "09_Cursed_Shrine", "title": "Teal Forest Mist Behind Shrine", "file": "080_09_Cursed_Shrine_teal_forest_mist_behind_shrine.jpg"}, {"id": 81, "chapter": "09_Cursed_Shrine", "title": "Shrine Looking Back to Cemetery", "file": "081_09_Cursed_Shrine_shrine_looking_back_to_cemetery.jpg"}, {"id": 82, "chapter": "10_Interior_MainHall", "title": "Entering Through Open Shoji", "file": "082_10_Interior_MainHall_entering_through_open_shoji.jpg"}, {"id": 83, "chapter": "10_Interior_MainHall", "title": "Grand Hall Wide Composition", "file": "083_10_Interior_MainHall_grand_hall_wide_composition.jpg"}, {"id": 84, "chapter": "10_Interior_MainHall", "title": "Ritual Table & Open Grimoire", "file": "084_10_Interior_MainHall_ritual_table_and_open_grimoire.jpg"}, {"id": 85, "chapter": "10_Interior_MainHall", "title": "Realistic Sculpted Skull Macro", "file": "085_10_Interior_MainHall_realistic_sculpted_skull_macro.jpg"}, {"id": 86, "chapter": "10_Interior_MainHall", "title": "Tokonoma Scroll & Katana Stand", "file": "086_10_Interior_MainHall_tokonoma_scroll_and_katana_stand.jpg"}, {"id": 87, "chapter": "10_Interior_MainHall", "title": "Blood Moon Framed Print F1", "file": "087_10_Interior_MainHall_blood_moon_framed_print_f1.jpg"}, {"id": 88, "chapter": "10_Interior_MainHall", "title": "Kitsune Mask Print & Dais", "file": "088_10_Interior_MainHall_kitsune_mask_print_and_dais.jpg"}, {"id": 89, "chapter": "10_Interior_MainHall", "title": "Fixed Shadow Nobleman Portrait", "file": "089_10_Interior_MainHall_fixed_shadow_nobleman_portrait.jpg"}, {"id": 90, "chapter": "10_Interior_MainHall", "title": "Exposed Beams & Hanging Lantern", "file": "090_10_Interior_MainHall_exposed_beams_and_hanging_lantern.jpg"}, {"id": 91, "chapter": "11_Gallery_And_TeaRoom", "title": "Gallery Entry Archway View", "file": "091_11_Gallery_And_TeaRoom_gallery_entry_archway_view.jpg"}, {"id": 92, "chapter": "11_Gallery_And_TeaRoom", "title": "Gallery Four Paintings Wide", "file": "092_11_Gallery_And_TeaRoom_gallery_four_paintings_wide.jpg"}, {"id": 93, "chapter": "11_Gallery_And_TeaRoom", "title": "Study Desk Skull & Candles", "file": "093_11_Gallery_And_TeaRoom_study_desk_skull_and_candles.jpg"}, {"id": 94, "chapter": "11_Gallery_And_TeaRoom", "title": "Bookshelf & Cyan Hitodama", "file": "094_11_Gallery_And_TeaRoom_bookshelf_and_cyan_hitodama.jpg"}, {"id": 95, "chapter": "11_Gallery_And_TeaRoom", "title": "Obsidian Mirror & Wave Frame", "file": "095_11_Gallery_And_TeaRoom_obsidian_mirror_and_wave_frame.jpg"}, {"id": 96, "chapter": "11_Gallery_And_TeaRoom", "title": "Tea Room Entry Archway", "file": "096_11_Gallery_And_TeaRoom_tea_room_entry_archway.jpg"}, {"id": 97, "chapter": "11_Gallery_And_TeaRoom", "title": "Tea Room Shrine & Scroll Wide", "file": "097_11_Gallery_And_TeaRoom_tea_room_shrine_and_scroll_wide.jpg"}, {"id": 98, "chapter": "11_Gallery_And_TeaRoom", "title": "Domestic Butsudan & Mini Torii", "file": "098_11_Gallery_And_TeaRoom_domestic_butsudan_and_mini_torii.jpg"}, {"id": 99, "chapter": "11_Gallery_And_TeaRoom", "title": "Chabudai Table Skull & Tansu", "file": "099_11_Gallery_And_TeaRoom_chabudai_table_skull_and_tansu.jpg"}, {"id": 100, "chapter": "12_F2_And_Finale", "title": "Open Staircase Looking Up to F2", "file": "100_12_F2_And_Finale_open_staircase_looking_up_to_f2.jpg"}, {"id": 101, "chapter": "12_F2_And_Finale", "title": "Mid-Staircase Ascent Perspective", "file": "101_12_F2_And_Finale_mid-staircase_ascent_perspective.jpg"}, {"id": 102, "chapter": "12_F2_And_Finale", "title": "F2 Shadow Chamber Hero Wide", "file": "102_12_F2_And_Finale_f2_shadow_chamber_hero_wide.jpg"}, {"id": 103, "chapter": "12_F2_And_Finale", "title": "F2 Ornate Byobu & Blood Moon Art", "file": "103_12_F2_And_Finale_f2_ornate_byobu_and_blood_moon_art.jpg"}, {"id": 104, "chapter": "12_F2_And_Finale", "title": "F2 Antique Chest & Skull Close-Up", "file": "104_12_F2_And_Finale_f2_antique_chest_and_skull_close-up.jpg"}, {"id": 105, "chapter": "12_F2_And_Finale", "title": "F2 Kitsune & Nobleman Framing", "file": "105_12_F2_And_Finale_f2_kitsune_and_nobleman_framing.jpg"}, {"id": 106, "chapter": "12_F2_And_Finale", "title": "Aerial Estate Above Red Canopy", "file": "106_12_F2_And_Finale_aerial_estate_above_red_canopy.jpg"}, {"id": 107, "chapter": "12_F2_And_Finale", "title": "Sweeping 300-Tree Forest Orbit", "file": "107_12_F2_And_Finale_sweeping_300-tree_forest_orbit.jpg"}, {"id": 108, "chapter": "12_F2_And_Finale", "title": "Hollywood Finale Blood Moon Pullback", "file": "108_12_F2_And_Finale_hollywood_finale_blood_moon_pullback.jpg"}];
+let curCh = "ALL", curIdx = 0, timer = null;
+const chapters = ["ALL", ...new Set(SHOTS.map(s=>s.chapter))];
+const nice = c => c==="ALL" ? "All Reels (108)" : c.replace(/_/g," ").replace(/^\d+\s*/,"");
+
+const pillsEl = document.getElementById("pills");
+chapters.forEach(c=>{
+  const b = document.createElement("button");
+  b.className = "pill" + (c==="ALL"?" active":"");
+  b.textContent = nice(c);
+  b.onclick = ()=>{ curCh=c; document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderGrid(); };
+  pillsEl.appendChild(b);
+});
+
+function swapHero(src){ document.getElementById("heroImg").src = src; }
+
+function visibleShots(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  return SHOTS.filter(s => (curCh==="ALL"||s.chapter===curCh) && (!q || s.title.toLowerCase().includes(q) || s.chapter.toLowerCase().includes(q)));
+}
+
+function renderGrid(){
+  const list = visibleShots();
+  document.getElementById("cnt").textContent = `${list.length} FRAME${list.length===1?"":"S"}`;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  list.forEach(s=>{
+    const gi = SHOTS.indexOf(s);
+    const el = document.createElement("figure");
+    el.className = "card";
+    el.onclick = ()=>openLb(gi);
+    el.innerHTML = `<div class="thumb"><img src="story_108/${s.file}" loading="lazy" alt="${s.title}"><div class="frame-tag">FRM ${String(s.id).padStart(3,"0")}</div></div><figcaption class="meta"><div class="title">${s.title}</div><div class="act">${nice(s.chapter)}</div></figcaption>`;
+    grid.appendChild(el);
+  });
+}
+
+const stripEl = document.getElementById("strip");
+SHOTS.forEach((s,i)=>{
+  const im = document.createElement("img");
+  im.src = "story_108/"+s.file; im.loading = "lazy"; im.title = s.title;
+  im.onclick = ()=>openLb(i);
+  stripEl.appendChild(im);
+});
+
+function openLb(i){
+  curIdx = (i + SHOTS.length) % SHOTS.length;
+  const s = SHOTS[curIdx];
+  document.getElementById("lb").classList.add("open");
+  document.getElementById("lbImg").src = "story_108/" + s.file;
+  document.getElementById("lbNum").textContent = "FRM " + String(s.id).padStart(3,"0") + " · " + nice(s.chapter);
+  document.getElementById("lbName").textContent = s.title;
+  stripEl.querySelectorAll("img").forEach((im,k)=>im.classList.toggle("sel", k===curIdx));
+  stripEl.children[curIdx].scrollIntoView({inline:"center",behavior:"smooth",block:"nearest"});
+}
+function closeLb(){ document.getElementById("lb").classList.remove("open"); stopPlay(); }
+function step(d){ openLb(curIdx + d); }
+function togglePlay(){
+  if(timer){ stopPlay(); } else {
+    document.getElementById("playBtn").textContent = "❚❚ Pause Reel";
+    timer = setInterval(()=>step(1), 2400);
+  }
+}
+function stopPlay(){ if(timer){ clearInterval(timer); timer=null; } document.getElementById("playBtn").textContent = "▶ Play Reel"; }
+function startReel(){ openLb(0); togglePlay(); }
+
+window.addEventListener("keydown", e=>{
+  if(!document.getElementById("lb").classList.contains("open")) return;
+  if(e.key==="ArrowRight") step(1);
+  else if(e.key==="ArrowLeft") step(-1);
+  else if(e.key==="Escape") closeLb();
+  else if(e.key===" "){ e.preventDefault(); togglePlay(); }
+});
+renderGrid();
+</script>
+</body>
+</html>

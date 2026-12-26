@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 190" width="1100" height="190" role="img" aria-label="MOHAN SRI RAM KUNAMSETTY — Exclusive Creator and Rights Holder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090405"/>
+      <stop offset="55%" stop-color="#140608"/>
+      <stop offset="100%" stop-color="#070203"/>
+    </linearGradient>
+    <radialGradient id="bloodHalo" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#8a0d14" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#3d0508" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070203" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boneBlood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2e6d8"/>
+      <stop offset="48%" stop-color="#c9a598"/>
+      <stop offset="76%" stop-color="#b81c22"/>
+      <stop offset="100%" stop-color="#5c0609"/>
+    </linearGradient>
+    <linearGradient id="dripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a81016"/>
+      <stop offset="100%" stop-color="#420205"/>
+    </linearGradient>
+    <filter id="crimsonGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feFlood flood-color="#d4141d" flood-opacity="0.65" result="color"/>
+      <feComposite in="color" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Horror Backdrop -->
+  <rect width="1100" height="190" rx="8" fill="url(#bgGrad)" stroke="#4f0d12" stroke-width="2"/>
+  <rect x="8" y="8" width="1084" height="174" rx="5" fill="none" stroke="#8c6239" stroke-opacity="0.45" stroke-width="1"/>
+  <rect width="1100" height="190" rx="8" fill="url(#bloodHalo)"/>
+
+  <!-- Subtle Eyebrow -->
+  <text x="550" y="42" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-size="13" letter-spacing="6" fill="#d9b273" opacity="0.92">
+    SOLE CREATOR &#183; DEVELOPED IN BLENDER &#183; ALL RIGHTS RESERVED
+  </text>
+
+  <!-- Blood Drips Hanging Below Letters -->
+  <g fill="url(#dripGrad)" opacity="0.92">
+    <path d="M168 112 v18 a4 4 0 0 0 8 0 v-18 z"/>
+    <path d="M292 112 v32 a5 5 0 0 0 10 0 v-32 z"/>
+    <path d="M402 112 v15 a3.5 3.5 0 0 0 7 0 v-15 z"/>
+    <path d="M518 112 v38 a4.5 4.5 0 0 0 9 0 v-38 z"/>
+    <path d="M624 112 v22 a4 4 0 0 0 8 0 v-22 z"/>
+    <path d="M742 112 v34 a5 5 0 0 0 10 0 v-34 z"/>
+    <path d="M848 112 v19 a3.5 3.5 0 0 0 7 0 v-19 z"/>
+    <path d="M926 112 v27 a4 4 0 0 0 8 0 v-27 z"/>
+  </g>
+
+  <!-- Main Horror-Themed Name -->
+  <text x="550" y="106" text-anchor="middle"
+        font-family="Georgia, Times New Roman, serif" font-weight="700"
+        font-size="48" letter-spacing="5"
+        fill="url(#boneBlood)" stroke="#1f0204" stroke-width="1.2"
+        filter="url(#crimsonGlow)">
+    MOHAN SRI RAM KUNAMSETTY
+  </text>
+
+  <!-- Accent Crimson Line -->
+  <line x1="160" y1="126" x2="940" y2="126" stroke="#9e141b" stroke-opacity="0.7" stroke-width="1.2"/>
+
+  <!-- Footer Tag -->
+  <text x="550" y="156" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" letter-spacing="2.2" fill="#d8c7ba" opacity="0.9">
+    VIEWING PURPOSE ONLY  &#183;  AI EDITING &amp; MODIFICATION STRICTLY PROHIBITED  &#183;  mohansriramkunamsetty@gmail.com
+  </text>
+</svg>

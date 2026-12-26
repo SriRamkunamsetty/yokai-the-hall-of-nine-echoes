@@ -9,7 +9,9 @@
 [![Cycles OptiX](https://img.shields.io/badge/Renderer-Cycles%20GPU%20OptiX-b8222a?style=for-the-badge)](https://www.cycles-renderer.org/)
 [![Theme](https://img.shields.io/badge/Theme-Japanese%20Horror%20%26%20Halloween-4a0c12?style=for-the-badge)](#)
 [![Story Gallery](https://img.shields.io/badge/Cinema%20Gallery-108%20Frames-dfb26b?style=for-the-badge)](renders/yokai/story_gallery.html)
-[![Copyright](https://img.shields.io/badge/Rights-All%20Rights%20Reserved-26090c?style=for-the-badge)](#copyright--license)
+[![2-Min Teaser](https://img.shields.io/badge/Teaser%20MP4-2%20Min%20%2B%20Owl%20Audio-9e141b?style=for-the-badge)](video/YOKAI_Official_2Min_Teaser.mp4)
+[![AI Policy](https://img.shields.io/badge/AI%20Editing-STRICTLY%20PROHIBITED-3b0408?style=for-the-badge)](AI_POLICY.md)
+[![Copyright](https://img.shields.io/badge/Rights-View%20Only%20%7C%20All%20Rights%20Reserved-26090c?style=for-the-badge)](#copyright--license)
 
 > *"One… two… three… nine… Never look inside the mossy well. Never answer back."*
 
@@ -85,10 +87,11 @@ Inspired by the heartbreaking real Edo-period Japanese legend of **Okiku's Well 
 
 ### Option 1 — Instant Preview (No Software Needed)
 1. Open **`renders/yokai/YOKAI_Movie_Poster_Cover.png`** for the movie-teaser cover image.
-2. Open **`renders/yokai/story_gallery.html`** in any modern browser (**Chrome / Edge / Firefox**) to explore the **108-shot *Kurokiri Village Midnight Cinema***:
+2. Play **`video/YOKAI_Official_2Min_Teaser.mp4`** with **sound ON** for the **2-minute Hollywood horror teaser** (40 curated cuts, Ken Burns motion, realistic Great Horned / Tawny / Barn owl calls, *Bonshō* temple bells, *shakuhachi*, well cavern drips, heartbeat, *taiko* drums & smash-cut BRAAAM finale).
+3. Open **`renders/yokai/story_gallery.html`** in any modern browser (**Chrome / Edge / Firefox**) to explore the **108-shot *Kurokiri Village Midnight Cinema***:
    - Filter by any of the **12 Reels** or search keywords (`skull`, `bridge`, `well`, `book`, `cemetery`, `shrine`).
    - Click any frame for the full-screen lightbox: **`←` / `→`** arrows, **`Space`** to toggle **Auto-Play Reel**, **`Esc`** to close.
-3. View **`renders/yokai/gifs/`** for the 3 looping animated previews and **`DESCRIPTION_AND_CONCEPT.md`** for the full story & concept breakdown.
+4. View **`renders/yokai/gifs/`** for the 3 looping animated previews and **`DESCRIPTION_AND_CONCEPT.md`** for the full story & concept breakdown.
 
 ### Option 2 — Explore Live Inside Blender
 1. **Requirements:** **Blender 4.2 – 5.3.1+** (recommended GPU: NVIDIA RTX for fast Cycles OptiX / EEVEE Next). **All textures are packed inside the `.blend`** — zero missing files on any computer!
@@ -133,33 +136,54 @@ Inspired by the heartbreaking real Edo-period Japanese legend of **Okiku's Well 
 
 ---
 
-## 🕯️ Credits
+## 🩸 Credits — Exclusive Creator
 
-- **Purely Developed By:** **MOHAN SRIRAM KUNAMSETTY**
+<div align="center">
+
+<img src="renders/yokai/creator_banner_horror.svg" alt="MOHAN SRI RAM KUNAMSETTY — Exclusive Creator & Rights Holder" width="100%" />
+
+### **💀 𝕸𝕺𝕳𝕬𝕹 𝕾𝕽𝕴 𝕽𝕬𝕸 𝕶𝖀𝕹𝕬𝕸𝕾𝕰𝕿𝕿𝖄 💀**
+
+</div>
+
+- **Purely Developed & Owned By:** **MOHAN SRI RAM KUNAMSETTY** (`MOHAN SRIRAM KUNAMSETTY`)
 - **Email:** [mohansriramkunamsetty@gmail.com](mailto:mohansriramkunamsetty@gmail.com)
 - **Developed Using:** **Blender** (`5.3.1` — Cycles OptiX & EEVEE Next)
 
 ---
 
+## ⛔ View-Only & Strict AI Prohibition Policy
+
+> **⚠️ READ [AI_POLICY.md](AI_POLICY.md) BEFORE ACCESSING THIS PROJECT.**
+
+This project is shared **STRICTLY FOR VIEWING & EVALUATION PURPOSES ONLY**.
+
+- **100% Exclusive Ownership:** Every 3D mesh, shader, texture, render, poster, GIF, video, sound effect, HTML gallery, and document belongs solely to **𝕸𝕺𝕳𝕬𝕹 𝕾𝕽𝕴 𝕽𝕬𝕸 𝕶𝖀𝕹𝕬𝕸𝕾𝕰𝕿𝕿𝖄** (**MOHAN SRI RAM KUNAMSETTY**).
+- **NO AI Editing or Reuse:** Using **AI agents, AI chatbots, LLMs, generative AI tools, automated coding assistants, or scrapers** to edit, modify, remix, copy, clone, or train on any part of this project is **STRICTLY PROHIBITED**.
+- **Reserved & Patent-Related Rights:** All copyright, proprietary rights, moral rights, and any applicable design/patent-related rights are reserved solely by **MOHAN SRI RAM KUNAMSETTY**.
+
+Full terms: **[AI_POLICY.md](AI_POLICY.md)**
+
+---
+
 ## ⚖️ Copyright & License
 
-**Copyright © 2026 MOHAN SRIRAM KUNAMSETTY. All Rights Reserved.**
+**Copyright © 2026 MOHAN SRI RAM KUNAMSETTY. All Rights Reserved.**
 
-This project — including the original Blender scene (`YOKAI_Haunted_Japanese_Estate.blend`), custom textures, artwork, renders, GIFs, HTML cinema gallery, and documentation — **belongs solely to MOHAN SRIRAM KUNAMSETTY (`mohansriramkunamsetty@gmail.com`)**.
-
-> **Important Note on MIT License vs. All Rights Reserved:**
-> Standard **MIT License** text grants others permission to copy, modify, and redistribute work freely with attribution, whereas **All Rights Reserved** restricts copying, redistribution, or commercial reuse without explicit written permission from the author. If you intend to reserve exclusive ownership for your submission, keep the **All Rights Reserved** notice below active (see [LICENSE](LICENSE)).
+This project — including the original Blender scene (`YOKAI_Haunted_Japanese_Estate.blend`), custom textures, artwork, renders, GIFs, 2-minute teaser video (`video/YOKAI_Official_2Min_Teaser.mp4`), HTML cinema gallery, and documentation — **belongs solely to MOHAN SRI RAM KUNAMSETTY (`mohansriramkunamsetty@gmail.com`)** and is provided **for viewing purposes only**.
 
 ```text
-Copyright (c) 2026 MOHAN SRIRAM KUNAMSETTY
-All Rights Reserved.
+Copyright (c) 2026 MOHAN SRI RAM KUNAMSETTY
+All Rights Reserved — View Only.
 
 No part of this 3D environment, .blend project, custom textures, renders,
-GIFs, or interactive gallery may be copied, redistributed, sold, or used
-commercially without explicit written permission from MOHAN SRIRAM KUNAMSETTY
+GIFs, teaser video, audio, or interactive gallery may be copied, edited,
+processed by AI agents/chatbots/tools, redistributed, sold, or used
+commercially without explicit written permission from MOHAN SRI RAM KUNAMSETTY
 (mohansriramkunamsetty@gmail.com).
 
 Viewing and evaluation for project judging/portfolio review is permitted.
+See AI_POLICY.md and LICENSE for complete terms.
 ```
 
 <div align="center">
